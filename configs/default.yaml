@@ -1,0 +1,65 @@
+# QuantCore Default Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+universe:
+  n_assets: 100
+  seed: 42
+
+data:
+  start_date: "2018-01-01"
+  end_date:   "2024-12-31"
+  freq:       "B"               # Business days
+  annual_trading_days: 252
+
+alpha:
+  factors:
+    - momentum_12_1
+    - value
+    - quality
+    - low_volatility
+    - short_term_reversal
+  lookback_momentum: 252        # days
+  lookback_vol: 63              # days
+  ic_halflife: 60               # days for IC decay analysis
+
+portfolio:
+  optimizer: "mean_variance"    # mean_variance | black_litterman | risk_parity
+  target_vol: 0.10              # annualised target volatility
+  max_weight: 0.05              # max single-name weight
+  min_weight: 0.0               # long-only floor
+  max_turnover: 0.20            # monthly
+  rebalance_freq: "M"           # Monthly rebalance
+
+risk:
+  var_confidence: 0.99
+  var_horizon: 1                # days
+  cvar_confidence: 0.975
+  lookback_var: 504             # 2yr historical window
+  stress_scenarios:
+    - gfc_2008
+    - covid_2020
+    - dotcom_2001
+    - taper_tantrum_2013
+
+execution:
+  model: "almgren_chriss"
+  daily_volume_pct: 0.10        # max % of ADV per day
+  risk_aversion: 1e-6
+  n_slices: 10                  # TWAP/VWAP slices
+  bid_ask_bps: 5.0              # half-spread in bps
+
+derivatives:
+  pricing_model: "black_scholes"
+  vol_surface_model: "svi"
+  mc_paths: 100_000
+  mc_seed: 42
+
+backtest:
+  initial_capital: 100_000_000  # $100M
+  commission_bps: 2.0
+  slippage_bps: 3.0
+  financing_rate: 0.0525        # Fed Funds proxy
+
+logging:
+  level: INFO
+  format: "rich"
